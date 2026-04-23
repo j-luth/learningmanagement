@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MAUI.LMS.Pages.Students.StudentCourseDetailPage"
+             Title="Course Detail">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <!-- Letter grade — ISSUE-38 -->
+            <Border Stroke="#DDD" StrokeThickness="1" Padding="20" StrokeShape="RoundRectangle 12">
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                        <Label x:Name="CourseNameLabel" FontSize="18" FontAttributes="Bold" />
+                        <Label x:Name="CourseInfoLabel" FontSize="13" TextColor="Gray" />
+                        <Label x:Name="CourseDescLabel" FontSize="13" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" HorizontalOptions="End" VerticalOptions="Center" Spacing="2" Margin="12,0,0,0">
+                        <Label x:Name="LetterGradeLabel" FontSize="48" FontAttributes="Bold" HorizontalTextAlignment="Center" />
+                        <Label x:Name="PercentLabel" FontSize="12" HorizontalTextAlignment="Center" TextColor="Gray" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Announcements — ISSUE-45 -->
+            <VerticalStackLayout x:Name="AnnouncementsSection" Spacing="8">
+                <Label Text="📢 Announcements" FontSize="16" FontAttributes="Bold" />
+                <CollectionView x:Name="AnnouncementsCollection">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Stroke="#F0A500" StrokeThickness="1" Margin="0,4" Padding="12" StrokeShape="RoundRectangle 6">
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Text="{Binding Title}" FontAttributes="Bold" FontSize="14" />
+                                    <Label Text="{Binding Body}" FontSize="13" />
+                                    <Label Text="{Binding PostedDate, StringFormat='Posted {0:MM/dd/yyyy}'}" FontSize="11" TextColor="Gray" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+                <Label x:Name="NoAnnouncementsLabel" Text="No announcements." TextColor="Gray" FontSize="13" IsVisible="False" />
+            </VerticalStackLayout>
+
+            <!-- Action buttons -->
+            <Label Text="Course Actions" FontSize="16" FontAttributes="Bold" Margin="0,8,0,0" />
+
+            <Button Text="View Modules" Clicked="OnViewModulesClicked"
+                    BackgroundColor="#2E86AB" TextColor="White" CornerRadius="8" HeightRequest="48" />
+
+            <Button Text="View Assignments" Clicked="OnViewAssignmentsClicked"
+                    BackgroundColor="#2E86AB" TextColor="White" CornerRadius="8" HeightRequest="48" />
+
+            <Button Text="Submit an Assignment" Clicked="OnSubmitClicked"
+                    BackgroundColor="#A23B72" TextColor="White" CornerRadius="8" HeightRequest="48" />
+
+            <Button Text="View My Grades" Clicked="OnViewGradesClicked"
+                    BackgroundColor="#27AE60" TextColor="White" CornerRadius="8" HeightRequest="48" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

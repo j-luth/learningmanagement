@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MAUI.LMS.Pages.Students.SubmitAssignmentPage"
+             Title="Submit Assignment">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <!-- Assignment picker -->
+            <Label Text="Select Assignment:" FontSize="15" FontAttributes="Bold" />
+            <Picker x:Name="AssignmentPicker" Title="Choose an assignment..."
+                    SelectedIndexChanged="OnAssignmentSelected" />
+
+            <!-- Assignment details -->
+            <VerticalStackLayout x:Name="DetailsSection" IsVisible="False" Spacing="10">
+                <Border Stroke="#DDD" StrokeThickness="1" Padding="12" StrokeShape="RoundRectangle 8">
+                    <VerticalStackLayout Spacing="4">
+                        <Label x:Name="AssignmentTitleLabel" FontSize="15" FontAttributes="Bold" />
+                        <Label x:Name="AssignmentDueLabel" FontSize="13" TextColor="Gray" />
+                        <Label x:Name="AssignmentDescLabel" FontSize="13" />
+                        <!-- Quiz question — ISSUE-49 -->
+                        <Label x:Name="QuizQuestionLabel" FontSize="14" FontAttributes="Bold"
+                               TextColor="#2E86AB" IsVisible="False" Margin="0,8,0,0" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="Your Response:" FontSize="15" FontAttributes="Bold" />
+                <Editor x:Name="ResponseEditor"
+                        Placeholder="Enter your response here..."
+                        HeightRequest="120"
+                        AutoSize="TextChanges" />
+
+                <!-- File attachments — ISSUE-50 -->
+                <Label Text="Attached Files:" FontSize="14" FontAttributes="Bold" />
+                <CollectionView x:Name="AttachedFilesCollection">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Label Text="{Binding .}" FontSize="12" TextColor="Gray" Margin="0,2" />
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Button Text="Attach File(s)" Clicked="OnAttachFileClicked"
+                        BackgroundColor="Transparent" TextColor="#2E86AB"
+                        BorderColor="#2E86AB" BorderWidth="1" CornerRadius="6" HeightRequest="40" />
+
+                <Button Text="Submit" Clicked="OnSubmitClicked"
+                        BackgroundColor="#A23B72" TextColor="White" CornerRadius="8" HeightRequest="48" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

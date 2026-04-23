@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MAUI.LMS.Pages.Teacher.ManageAssignmentsPage"
+             Title="Manage Assignments">
+
+    <VerticalStackLayout Padding="20" Spacing="12">
+
+        <HorizontalStackLayout Spacing="8">
+            <Button Text="+ Add Assignment" Clicked="OnAddAssignmentClicked"
+                    BackgroundColor="#27AE60" TextColor="White" CornerRadius="8" HeightRequest="44" />
+            <Button Text="+ Add Quiz" Clicked="OnAddQuizClicked"
+                    BackgroundColor="#8E44AD" TextColor="White" CornerRadius="8" HeightRequest="44" />
+        </HorizontalStackLayout>
+
+        <CollectionView x:Name="AssignmentsCollection">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Stroke="#DDD" StrokeThickness="1" Margin="0,4" Padding="12" StrokeShape="RoundRectangle 8">
+                        <Grid ColumnDefinitions="*,Auto,Auto">
+                            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                <Label Text="{Binding DisplayName}" FontSize="14" FontAttributes="Bold" />
+                                <Label Text="{Binding Info}" FontSize="12" TextColor="Gray" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="Edit"
+                                    CommandParameter="{Binding AssignmentId}"
+                                    Clicked="OnEditAssignmentClicked"
+                                    BackgroundColor="#2E86AB" TextColor="White"
+                                    CornerRadius="6" FontSize="12" Padding="8,4" Margin="4,0" />
+                            <Button Grid.Column="2" Text="Delete"
+                                    CommandParameter="{Binding AssignmentId}"
+                                    Clicked="OnDeleteAssignmentClicked"
+                                    BackgroundColor="#E74C3C" TextColor="White"
+                                    CornerRadius="6" FontSize="12" Padding="8,4" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+
+</ContentPage>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MAUI.LMS.Pages.Teacher.TeacherCourseDetailPage"
+             Title="Course Management">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <!-- Course info -->
+            <Border Stroke="#DDD" StrokeThickness="1" Padding="16" StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout Spacing="4">
+                    <Label x:Name="CourseNameLabel" FontSize="18" FontAttributes="Bold" />
+                    <Label x:Name="CourseInfoLabel" FontSize="13" TextColor="Gray" />
+                    <Label x:Name="CourseDescLabel" FontSize="13" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Action buttons -->
+            <Label Text="Course Management" FontSize="15" FontAttributes="Bold" Margin="0,4,0,0" />
+
+            <Button Text="📋 Manage Roster" Clicked="OnRosterClicked"
+                    BackgroundColor="#2E86AB" TextColor="White" CornerRadius="8" HeightRequest="48" />
+
+            <Button Text="📝 Manage Assignments" Clicked="OnAssignmentsClicked"
+                    BackgroundColor="#2E86AB" TextColor="White" CornerRadius="8" HeightRequest="48" />
+
+            <Button Text="📦 Manage Modules" Clicked="OnModulesClicked"
+                    BackgroundColor="#2E86AB" TextColor="White" CornerRadius="8" HeightRequest="48" />
+
+            <Button Text="✅ Grade Submissions" Clicked="OnGradeSubmissionsClicked"
+                    BackgroundColor="#27AE60" TextColor="White" CornerRadius="8" HeightRequest="48" />
+
+            <Button Text="📢 Manage Announcements" Clicked="OnAnnouncementsClicked"
+                    BackgroundColor="#F39C12" TextColor="White" CornerRadius="8" HeightRequest="48" />
+
+            <Button Text="🔁 Copy Assignments from Another Course" Clicked="OnCopyAssignmentsClicked"
+                    BackgroundColor="#8E44AD" TextColor="White" CornerRadius="8" HeightRequest="48" />
+
+            <Button Text="📤 Import / Export Roster" Clicked="OnRosterTransferClicked"
+                    BackgroundColor="#16A085" TextColor="White" CornerRadius="8" HeightRequest="48" />
+
+            <Button Text="📤 Import / Export Assignments" Clicked="OnAssignmentTransferClicked"
+                    BackgroundColor="#16A085" TextColor="White" CornerRadius="8" HeightRequest="48" />
+
+            <Button Text="📊 Export Gradebook (CSV)" Clicked="OnExportGradebookClicked"
+                    BackgroundColor="#16A085" TextColor="White" CornerRadius="8" HeightRequest="48" />
+
+            <Button Text="⚙️ Course Settings (Grade Ranges)" Clicked="OnCourseSettingsClicked"
+                    BackgroundColor="#7F8C8D" TextColor="White" CornerRadius="8" HeightRequest="48" />
+
+            <Button Text="🗑️ Delete Course" Clicked="OnDeleteCourseClicked"
+                    BackgroundColor="#E74C3C" TextColor="White" CornerRadius="8" HeightRequest="48" Margin="0,10,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

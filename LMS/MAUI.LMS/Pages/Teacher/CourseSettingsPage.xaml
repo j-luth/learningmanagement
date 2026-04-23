@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MAUI.LMS.Pages.Teacher.CourseSettingsPage"
+             Title="Course Settings">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <Label Text="Grade Ranges" FontSize="18" FontAttributes="Bold" />
+            <Label Text="Set the minimum percentage for each letter grade. Ranges are applied from highest to lowest."
+                   FontSize="13" TextColor="Gray" />
+
+            <CollectionView x:Name="GradeRangesCollection">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Stroke="#DDD" StrokeThickness="1" Margin="0,4" Padding="12" StrokeShape="RoundRectangle 8">
+                            <Grid ColumnDefinitions="60,*,Auto,Auto">
+                                <Label Grid.Column="0" Text="{Binding Letter}"
+                                       FontSize="22" FontAttributes="Bold"
+                                       TextColor="{Binding GradeColor}"
+                                       VerticalOptions="Center" />
+                                <Label Grid.Column="1" Text="{Binding RangeText}"
+                                       FontSize="14" VerticalOptions="Center" />
+                                <Button Grid.Column="2" Text="Edit"
+                                        CommandParameter="{Binding Letter}"
+                                        Clicked="OnEditRangeClicked"
+                                        BackgroundColor="#2E86AB" TextColor="White"
+                                        CornerRadius="6" FontSize="12" Padding="8,4" Margin="4,0" />
+                                <Button Grid.Column="3" Text="Delete"
+                                        CommandParameter="{Binding Letter}"
+                                        Clicked="OnDeleteRangeClicked"
+                                        BackgroundColor="#E74C3C" TextColor="White"
+                                        CornerRadius="6" FontSize="12" Padding="8,4" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <HorizontalStackLayout Spacing="8">
+                <Button Text="+ Add Grade Range" Clicked="OnAddRangeClicked"
+                        BackgroundColor="#27AE60" TextColor="White" CornerRadius="8" HeightRequest="44" />
+                <Button Text="Reset to Defaults" Clicked="OnResetClicked"
+                        BackgroundColor="#7F8C8D" TextColor="White" CornerRadius="8" HeightRequest="44" />
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

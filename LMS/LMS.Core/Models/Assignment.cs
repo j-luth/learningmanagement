@@ -1,0 +1,39 @@
+namespace LMS.Core.Models;
+
+public class Assignment
+{
+    private static int _nextId = 1;
+
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public string Description { get; set; }
+    public double AvailablePoints { get; set; }
+    public DateTime DueDate { get; set; }
+    public List<Submission> Submissions { get; set; } = [];
+
+    public Assignment(string name, string description, double availablePoints, DateTime dueDate)
+    {
+        Id = _nextId++;
+        Name = name;
+        Description = description;
+        AvailablePoints = availablePoints;
+        DueDate = dueDate;
+    }
+
+    public virtual Assignment DeepCopy() =>
+        new(Name, Description, AvailablePoints, DueDate);
+}
+
+public class Quiz : Assignment
+{
+    public string Question { get; set; }
+
+    public Quiz(string name, string description, double availablePoints, DateTime dueDate, string question)
+        : base(name, description, availablePoints, dueDate)
+    {
+        Question = question;
+    }
+
+    public override Assignment DeepCopy() =>
+        new Quiz(Name, Description, AvailablePoints, DueDate, Question);
+}
