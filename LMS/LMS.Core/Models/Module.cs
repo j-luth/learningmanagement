@@ -14,6 +14,8 @@ public class Module
         Name = name;
     }
 
+    public static void ResetCounter(int next) => _nextId = Math.Max(_nextId, next);
+
     public Module DeepCopy()
     {
         var copy = new Module(Name);

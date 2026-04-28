@@ -14,4 +14,6 @@ public class User
         Name = name;
         Code = code;
     }
+
+    public static void ResetCounter(int next) => _nextId = Math.Max(_nextId, next);
 }

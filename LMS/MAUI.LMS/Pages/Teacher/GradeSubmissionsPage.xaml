@@ -27,11 +27,19 @@
                                        TextColor="{Binding GradeColor}"
                                        VerticalOptions="Start" Margin="8,0,0,0" />
                             </Grid>
-                            <Button Text="Grade This Submission"
-                                    CommandParameter="{Binding SubmissionId}"
-                                    Clicked="OnGradeClicked"
-                                    BackgroundColor="#27AE60" TextColor="White"
-                                    CornerRadius="6" HeightRequest="36" FontSize="13" />
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <Button Grid.Column="0" Text="Grade This Submission"
+                                        CommandParameter="{Binding SubmissionId}"
+                                        Clicked="OnGradeClicked"
+                                        BackgroundColor="#27AE60" TextColor="White"
+                                        CornerRadius="6" HeightRequest="36" FontSize="13" />
+                                <!-- Open comment thread — ISSUE-55 -->
+                                <Button Grid.Column="1" Text="{Binding CommentsLabel}"
+                                        CommandParameter="{Binding SubmissionId}"
+                                        Clicked="OnCommentsClicked"
+                                        BackgroundColor="#2E86AB" TextColor="White"
+                                        CornerRadius="6" HeightRequest="36" FontSize="13" Padding="10,0" />
+                            </Grid>
                         </VerticalStackLayout>
                     </Border>
                 </DataTemplate>

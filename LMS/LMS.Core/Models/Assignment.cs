@@ -1,5 +1,11 @@
+using System.Text.Json.Serialization;
+
 namespace LMS.Core.Models;
 
+// JsonPolymorphic lets System.Text.Json serialize/deserialize Quiz correctly
+[JsonPolymorphic(TypeDiscriminatorPropertyName = "$type")]
+[JsonDerivedType(typeof(Assignment), "assignment")]
+[JsonDerivedType(typeof(Quiz), "quiz")]
 public class Assignment
 {
     private static int _nextId = 1;
@@ -19,6 +25,8 @@ public class Assignment
         AvailablePoints = availablePoints;
         DueDate = dueDate;
     }
+
+    public static void ResetCounter(int next) => _nextId = Math.Max(_nextId, next);
 
     public virtual Assignment DeepCopy() =>
         new(Name, Description, AvailablePoints, DueDate);

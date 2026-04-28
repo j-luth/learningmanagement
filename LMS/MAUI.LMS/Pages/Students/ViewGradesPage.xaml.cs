@@ -73,6 +73,11 @@ public partial class ViewGradesPage : ContentPage
                              grade >= 70 ? Colors.DarkGoldenrod : grade >= 60 ? Colors.OrangeRed : Colors.Red;
             }
 
+            // Comments button info — ISSUE-55
+            string commentsLabel = sub != null && sub.Comments.Count > 0
+                ? $"Comments ({sub.Comments.Count})"
+                : "Comments";
+
             return new
             {
                 AssignmentName = a is Quiz q ? $"[Quiz] {a.Name}" : a.Name,
@@ -80,8 +85,20 @@ public partial class ViewGradesPage : ContentPage
                 GradeText = gradeText,
                 GradeColor = gradeColor,
                 Comment = sub?.GradeComment ?? "",
-                HasComment = !string.IsNullOrEmpty(sub?.GradeComment)
+                HasComment = !string.IsNullOrEmpty(sub?.GradeComment),
+                HasSubmission = sub != null,
+                SubmissionId = sub?.Id ?? 0,
+                CommentsLabel = commentsLabel
             };
         }).ToList();
+    }
+
+    // Navigate to the comment thread for this submission — ISSUE-55
+    private async void OnCommentsClicked(object? sender, EventArgs e)
+    {
+        if (sender is not Button btn || _student == null) return;
+        int subId = (int)btn.CommandParameter;
+        string name = Uri.EscapeDataString(_student.Name);
+        await Shell.Current.GoToAsync($"comments?submissionId={subId}&authorName={name}&isInstructor=false");
     }
 }

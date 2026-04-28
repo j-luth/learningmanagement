@@ -1,8 +1,10 @@
 using LMS.Core;
 using LMS.Core.Models;
+using MAUI.LMS.Services;
 
 namespace MAUI.LMS.Pages.Teacher;
 
+// Student CRUD now goes through the API — ISSUE-51
 public partial class ManageStudentsPage : ContentPage
 {
     public ManageStudentsPage()
@@ -10,14 +12,18 @@ public partial class ManageStudentsPage : ContentPage
         InitializeComponent();
     }
 
-    protected override void OnAppearing()
+    protected override async void OnAppearing()
     {
         base.OnAppearing();
-        Refresh();
+        await Refresh();
     }
 
-    private void Refresh()
+    private async Task Refresh()
     {
+        // Pull students from the API so we stay in sync — ISSUE-51
+        // If the API isn't running we fall back to whatever is in AppData already
+        await LmsApiService.SyncStudentsToAppDataAsync();
+
         StudentsCollection.ItemsSource = AppData.Students
             .Select(s => new StudentItem(s))
             .ToList();
@@ -32,8 +38,18 @@ public partial class ManageStudentsPage : ContentPage
         string classification = await DisplayPromptAsync("Add Student", "Classification (Freshman/Sophomore/Junior/Senior):", initialValue: "Freshman");
         if (string.IsNullOrWhiteSpace(classification)) return;
 
-        AppData.Students.Add(new Student(name, code, classification));
-        Refresh();
+        // Try to create via API first, then fall back to local
+        var created = await LmsApiService.CreateStudentAsync(name, code, classification);
+        if (created != null)
+        {
+            AppData.Students.Add(created);
+        }
+        else
+        {
+            AppData.Students.Add(new Student(name, code, classification));
+        }
+
+        await Refresh();
     }
 
     private async void OnEditStudentClicked(object? sender, EventArgs e)
@@ -51,7 +67,10 @@ public partial class ManageStudentsPage : ContentPage
         string classification = await DisplayPromptAsync("Edit Student", "Classification:", initialValue: student.Classification);
         if (!string.IsNullOrWhiteSpace(classification)) student.Classification = classification;
 
-        Refresh();
+        // Push the update to the API
+        await LmsApiService.UpdateStudentAsync(id, student.Name, student.Code, student.Classification);
+
+        await Refresh();
     }
 
     private async void OnDeleteStudentClicked(object? sender, EventArgs e)
@@ -65,16 +84,19 @@ public partial class ManageStudentsPage : ContentPage
             "Delete", "Cancel");
         if (!confirmed) return;
 
-        // Remove from all course rosters and delete submissions — ISSUE-40
+        // Delete on the API side (it handles cascading cleanup)
+        bool deleted = await LmsApiService.DeleteStudentAsync(id);
+
+        // Also clean up locally regardless of API result
         foreach (var course in AppData.Courses)
         {
             course.Roster.RemoveAll(s => s.Id == id);
             foreach (var assignment in course.Assignments)
                 assignment.Submissions.RemoveAll(s => s.StudentId == id);
         }
-
         AppData.Students.RemoveAll(s => s.Id == id);
-        Refresh();
+
+        await Refresh();
     }
 
     private class StudentItem(Student s)

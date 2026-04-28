@@ -61,6 +61,12 @@ public partial class TeacherMainPage : ContentPage
         await Shell.Current.GoToAsync("teacher/students");
     }
 
+    // ISSUE-54
+    private async void OnManageSemestersClicked(object? sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync("teacher/semesters");
+    }
+
     private async void OnCourseSelected(object? sender, SelectionChangedEventArgs e)
     {
         if (e.CurrentSelection.FirstOrDefault() is not CourseItem item || _instructor == null) return;

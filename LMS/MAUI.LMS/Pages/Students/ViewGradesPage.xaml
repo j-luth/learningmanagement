@@ -26,16 +26,25 @@
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <Border Stroke="#EEE" StrokeThickness="1" Margin="0,3" Padding="12" StrokeShape="RoundRectangle 6">
-                            <Grid ColumnDefinitions="*,Auto">
-                                <VerticalStackLayout Grid.Column="0" Spacing="2">
-                                    <Label Text="{Binding AssignmentName}" FontSize="14" FontAttributes="Bold" />
-                                    <Label Text="{Binding DueDate}" FontSize="12" TextColor="Gray" />
-                                    <Label Text="{Binding Comment}" FontSize="12" TextColor="SlateGray" IsVisible="{Binding HasComment}" />
-                                </VerticalStackLayout>
-                                <Label Grid.Column="1" Text="{Binding GradeText}"
-                                       FontSize="13" VerticalOptions="Center"
-                                       TextColor="{Binding GradeColor}" FontAttributes="Bold" />
-                            </Grid>
+                            <VerticalStackLayout Spacing="6">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                        <Label Text="{Binding AssignmentName}" FontSize="14" FontAttributes="Bold" />
+                                        <Label Text="{Binding DueDate}" FontSize="12" TextColor="Gray" />
+                                        <Label Text="{Binding Comment}" FontSize="12" TextColor="SlateGray" IsVisible="{Binding HasComment}" />
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="1" Text="{Binding GradeText}"
+                                           FontSize="13" VerticalOptions="Center"
+                                           TextColor="{Binding GradeColor}" FontAttributes="Bold" />
+                                </Grid>
+                                <!-- Open comment thread with instructor — ISSUE-55 -->
+                                <Button Text="{Binding CommentsLabel}"
+                                        CommandParameter="{Binding SubmissionId}"
+                                        Clicked="OnCommentsClicked"
+                                        BackgroundColor="#2E86AB" TextColor="White"
+                                        CornerRadius="6" HeightRequest="34" FontSize="12"
+                                        IsVisible="{Binding HasSubmission}" />
+                            </VerticalStackLayout>
                         </Border>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>

@@ -8,6 +8,10 @@
 
         <Label x:Name="RosterCountLabel" FontSize="14" TextColor="Gray" />
 
+        <!-- Search bar for filtering enrolled students — ISSUE-53 -->
+        <SearchBar x:Name="StudentSearchBar" Placeholder="Search students..."
+                   TextChanged="OnSearchTextChanged" />
+
         <Label Text="Enrolled Students:" FontSize="15" FontAttributes="Bold" />
 
         <CollectionView x:Name="RosterCollection">

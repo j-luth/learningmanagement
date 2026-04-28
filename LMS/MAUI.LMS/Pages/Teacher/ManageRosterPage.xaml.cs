@@ -23,16 +23,32 @@ public partial class ManageRosterPage : ContentPage
     protected override void OnAppearing()
     {
         base.OnAppearing();
+        // Clear the search bar so it doesn't carry over from a previous visit
+        StudentSearchBar.Text = string.Empty;
         Refresh();
     }
 
-    private void Refresh()
+    private void Refresh(string filter = "")
     {
         if (_course == null) return;
         RosterCountLabel.Text = $"{_course.Roster.Count} student(s) enrolled";
-        RosterCollection.ItemsSource = _course.Roster
+
+        // Filter the roster by name or code if a search term is present — ISSUE-53
+        var displayed = string.IsNullOrWhiteSpace(filter)
+            ? _course.Roster
+            : _course.Roster.Where(s =>
+                s.Name.Contains(filter, StringComparison.OrdinalIgnoreCase) ||
+                s.Code.Contains(filter, StringComparison.OrdinalIgnoreCase)).ToList();
+
+        RosterCollection.ItemsSource = displayed
             .Select(s => new { StudentId = s.Id, s.Name, Info = $"{s.Code}  ·  {s.Classification}" })
             .ToList();
+    }
+
+    // Re-filter as the user types in the search bar — ISSUE-53
+    private void OnSearchTextChanged(object? sender, TextChangedEventArgs e)
+    {
+        Refresh(e.NewTextValue ?? string.Empty);
     }
 
     private async void OnEnrollStudentClicked(object? sender, EventArgs e)
@@ -55,7 +71,7 @@ public partial class ManageRosterPage : ContentPage
 
         int idx = Array.IndexOf(names, choice);
         _course.Roster.Add(available[idx]);
-        Refresh();
+        Refresh(StudentSearchBar.Text ?? string.Empty);
     }
 
     private async void OnRemoveStudentClicked(object? sender, EventArgs e)
@@ -69,6 +85,6 @@ public partial class ManageRosterPage : ContentPage
         if (!confirmed) return;
 
         _course.Roster.RemoveAll(s => s.Id == id);
-        Refresh();
+        Refresh(StudentSearchBar.Text ?? string.Empty);
     }
 }

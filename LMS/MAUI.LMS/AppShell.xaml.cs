@@ -1,3 +1,4 @@
+using MAUI.LMS.Pages;
 using MAUI.LMS.Pages.Students;
 using MAUI.LMS.Pages.Teacher;
 
@@ -21,6 +22,7 @@ public partial class AppShell : Shell
         Routing.RegisterRoute("teacher/select", typeof(TeacherSelectionPage));
         Routing.RegisterRoute("teacher/main", typeof(TeacherMainPage));
         Routing.RegisterRoute("teacher/students", typeof(ManageStudentsPage));
+        Routing.RegisterRoute("teacher/semesters", typeof(ManageSemestersPage));  // ISSUE-54
         Routing.RegisterRoute("teacher/course", typeof(TeacherCourseDetailPage));
         Routing.RegisterRoute("teacher/course/roster", typeof(ManageRosterPage));
         Routing.RegisterRoute("teacher/course/assignments", typeof(ManageAssignmentsPage));
@@ -32,5 +34,8 @@ public partial class AppShell : Shell
         Routing.RegisterRoute("teacher/course/assignment-transfer", typeof(AssignmentTransferPage));
         Routing.RegisterRoute("teacher/course/gradebook", typeof(ExportGradebookPage));
         Routing.RegisterRoute("teacher/course/grade-submissions", typeof(GradeSubmissionsPage));
+
+        // Shared comment thread page — ISSUE-55
+        Routing.RegisterRoute("comments", typeof(SubmissionCommentsPage));
     }
 }

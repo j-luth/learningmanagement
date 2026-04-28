@@ -1,5 +1,6 @@
 using LMS.Core;
 using LMS.Core.Models;
+using MAUI.LMS.Pages;
 
 namespace MAUI.LMS.Pages.Teacher;
 
@@ -7,10 +8,15 @@ namespace MAUI.LMS.Pages.Teacher;
 [QueryProperty(nameof(CourseId), "courseId")]
 public partial class GradeSubmissionsPage : ContentPage
 {
+    private Instructor? _instructor;
     private Course? _course;
     private Assignment? _selectedAssignment;
 
-    public string InstructorId { set { } }
+    public string InstructorId
+    {
+        set { if (int.TryParse(value, out int id)) _instructor = AppData.Instructors.Find(i => i.Id == id); }
+    }
+
     public string CourseId
     {
         set { if (int.TryParse(value, out int id)) _course = AppData.Courses.Find(c => c.Id == id); }
@@ -51,6 +57,8 @@ public partial class GradeSubmissionsPage : ContentPage
                 string files = sub.AttachedFilePaths.Count > 0
                     ? $"Attachments: {string.Join(", ", sub.AttachedFilePaths.Select(System.IO.Path.GetFileName))}"
                     : "";
+                // Show comment count in the button label — ISSUE-55
+                string commentsLabel = sub.Comments.Count > 0 ? $"Comments ({sub.Comments.Count})" : "Comments";
                 return new
                 {
                     SubmissionId = sub.Id,
@@ -60,7 +68,8 @@ public partial class GradeSubmissionsPage : ContentPage
                     GradeText = gradeText,
                     GradeColor = gradeColor,
                     AttachedFiles = files,
-                    HasFiles = sub.AttachedFilePaths.Count > 0
+                    HasFiles = sub.AttachedFilePaths.Count > 0,
+                    CommentsLabel = commentsLabel
                 };
             })
             .ToList();
@@ -101,5 +110,14 @@ public partial class GradeSubmissionsPage : ContentPage
         submission.GradeComment = comment;
 
         RefreshSubmissions();
+    }
+
+    // Navigate to the comment thread for a submission — ISSUE-55
+    private async void OnCommentsClicked(object? sender, EventArgs e)
+    {
+        if (sender is not Button btn || _instructor == null) return;
+        int subId = (int)btn.CommandParameter;
+        string name = Uri.EscapeDataString(_instructor.Name);
+        await Shell.Current.GoToAsync($"comments?submissionId={subId}&authorName={name}&isInstructor=true");
     }
 }

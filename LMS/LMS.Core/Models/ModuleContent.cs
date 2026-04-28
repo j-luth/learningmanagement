@@ -1,5 +1,12 @@
+using System.Text.Json.Serialization;
+
 namespace LMS.Core.Models;
 
+// Polymorphic so the API can correctly serialize all module content types
+[JsonPolymorphic(TypeDiscriminatorPropertyName = "$type")]
+[JsonDerivedType(typeof(ModulePage), "page")]
+[JsonDerivedType(typeof(ModuleFile), "file")]
+[JsonDerivedType(typeof(ModuleAssignment), "moduleAssignment")]
 public abstract class ModuleContent
 {
     private static int _nextId = 1;

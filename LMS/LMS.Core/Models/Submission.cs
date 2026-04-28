@@ -12,6 +12,8 @@ public class Submission
     public double? PointsEarned { get; set; }
     public string? GradeComment { get; set; }
     public List<string> AttachedFilePaths { get; set; } = [];
+    // Comment thread between instructor and student — ISSUE-55
+    public List<Comment> Comments { get; set; } = [];
 
     public Submission(int studentId, int assignmentId, string content)
     {
@@ -21,4 +23,6 @@ public class Submission
         Content = content;
         SubmissionDate = DateTime.Now;
     }
+
+    public static void ResetCounter(int next) => _nextId = Math.Max(_nextId, next);
 }

@@ -6,10 +6,14 @@
 
     <VerticalStackLayout Padding="20" Spacing="12">
 
-        <Grid ColumnDefinitions="*,Auto">
+        <Grid ColumnDefinitions="*,Auto,Auto">
             <Label Grid.Column="0" x:Name="InstructorLabel" FontSize="18" FontAttributes="Bold" VerticalOptions="Center" />
             <Button Grid.Column="1" Text="Manage Students" Clicked="OnManageStudentsClicked"
                     BackgroundColor="#E67E22" TextColor="White" CornerRadius="6"
+                    FontSize="13" Padding="10,6" Margin="0,0,6,0" />
+            <!-- Semester management — ISSUE-54 -->
+            <Button Grid.Column="2" Text="Semesters" Clicked="OnManageSemestersClicked"
+                    BackgroundColor="#8E44AD" TextColor="White" CornerRadius="6"
                     FontSize="13" Padding="10,6" />
         </Grid>
 

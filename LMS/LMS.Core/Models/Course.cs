@@ -69,6 +69,8 @@ public class Course
         return GradeRanges.LastOrDefault()?.Letter ?? "F";
     }
 
+    public static void ResetCounter(int next) => _nextId = Math.Max(_nextId, next);
+
     public Course DeepCopy(Instructor instructor)
     {
         var copy = new Course(Code, Name + " (Copy)", Description, Semester, Section, instructor);

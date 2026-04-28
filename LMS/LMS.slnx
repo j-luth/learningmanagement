@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="API.LMS/API.LMS.csproj" />
   <Project Path="CLI.LMS/CLI.LMS.csproj" />
   <Project Path="LMS.Core/LMS.Core.csproj" />
   <Project Path="MAUI.LMS/MAUI.LMS.csproj" />
