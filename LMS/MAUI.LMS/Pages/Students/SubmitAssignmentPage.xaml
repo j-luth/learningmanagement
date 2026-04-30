@@ -25,7 +25,15 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <Label Text="Your Response:" FontSize="15" FontAttributes="Bold" />
+                <!-- Multiple choice options — ISSUE-60 -->
+                <VerticalStackLayout x:Name="ChoicesSection" IsVisible="False" Spacing="8">
+                    <Label Text="Select your answer:" FontSize="15" FontAttributes="Bold" />
+                    <!-- choice buttons are built in code-behind -->
+                    <VerticalStackLayout x:Name="ChoiceButtonsLayout" Spacing="6" />
+                </VerticalStackLayout>
+
+                <!-- Free-text response (hidden for MC quizzes) -->
+                <Label x:Name="ResponseLabel" Text="Your Response:" FontSize="15" FontAttributes="Bold" />
                 <Editor x:Name="ResponseEditor"
                         Placeholder="Enter your response here..."
                         HeightRequest="120"

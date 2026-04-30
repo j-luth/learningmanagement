@@ -30,7 +30,6 @@ public partial class CourseSettingsPage : ContentPage
     {
         if (_course == null) return;
         var sorted = _course.GradeRanges.OrderByDescending(r => r.MinPercent).ToList();
-        // Build range text: each letter shows "≥X%" and implicitly ends before the next
         GradeRangesCollection.ItemsSource = sorted.Select((r, i) =>
         {
             double max = i == 0 ? 100 : sorted[i - 1].MinPercent;
@@ -38,17 +37,31 @@ public partial class CourseSettingsPage : ContentPage
                 ? $"Below {max:F0}%"
                 : $"{r.MinPercent:F0}% – {max:F0}%";
 
-            Color gradeColor = r.Letter switch
-            {
-                "A" => Colors.Green,
-                "B" => Colors.Blue,
-                "C" => Colors.DarkGoldenrod,
-                "D" => Colors.OrangeRed,
-                _ => Colors.Red
-            };
+            // Use the custom hex color if set, otherwise fall back to defaults — ISSUE-59
+            Color gradeColor = ResolveColor(r);
 
-            return new { r.Letter, RangeText = rangeText, GradeColor = gradeColor };
+            string colorHint = !string.IsNullOrEmpty(r.HexColor) ? $"  ({r.HexColor})" : "";
+
+            return new { r.Letter, RangeText = rangeText + colorHint, GradeColor = gradeColor };
         }).ToList();
+    }
+
+    // Resolves the display color for a grade range, using custom hex when available — ISSUE-59
+    private static Color ResolveColor(GradeRange r)
+    {
+        if (!string.IsNullOrEmpty(r.HexColor))
+        {
+            try { return Color.FromArgb(r.HexColor); }
+            catch { /* fall through to default */ }
+        }
+        return r.Letter switch
+        {
+            "A" => Colors.Green,
+            "B" => Colors.Blue,
+            "C" => Colors.DarkGoldenrod,
+            "D" => Colors.OrangeRed,
+            _ => Colors.Red
+        };
     }
 
     private async void OnAddRangeClicked(object? sender, EventArgs e)
@@ -58,9 +71,14 @@ public partial class CourseSettingsPage : ContentPage
         if (string.IsNullOrWhiteSpace(letter)) return;
         string minStr = await DisplayPromptAsync("Add Grade Range", "Minimum percentage:", keyboard: Keyboard.Numeric) ?? "";
         if (!double.TryParse(minStr, out double min)) return;
+        // optional hex color — ISSUE-59
+        string hex = await DisplayPromptAsync("Add Grade Range", "Hex color (e.g. #27AE60, leave blank for default):") ?? "";
 
         _course.GradeRanges.RemoveAll(r => r.Letter == letter);
-        _course.GradeRanges.Add(new GradeRange(letter, min));
+        _course.GradeRanges.Add(new GradeRange(letter, min)
+        {
+            HexColor = string.IsNullOrWhiteSpace(hex) ? null : hex.Trim()
+        });
         Refresh();
     }
 
@@ -77,6 +95,12 @@ public partial class CourseSettingsPage : ContentPage
             keyboard: Keyboard.Numeric) ?? "";
         if (double.TryParse(minStr, out double min))
             range.MinPercent = min;
+
+        // Edit hex color — ISSUE-59
+        string hex = await DisplayPromptAsync("Edit Grade Range",
+            "Hex color (e.g. #27AE60, leave blank to clear):",
+            initialValue: range.HexColor ?? "") ?? "";
+        range.HexColor = string.IsNullOrWhiteSpace(hex) ? null : hex.Trim();
 
         Refresh();
     }

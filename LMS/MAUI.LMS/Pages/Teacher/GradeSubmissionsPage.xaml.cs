@@ -57,6 +57,11 @@ public partial class GradeSubmissionsPage : ContentPage
                 string files = sub.AttachedFilePaths.Count > 0
                     ? $"Attachments: {string.Join(", ", sub.AttachedFilePaths.Select(System.IO.Path.GetFileName))}"
                     : "";
+                // For MC quizzes, show the correct answer so teacher has context — ISSUE-60
+                string correctAnswerHint = "";
+                if (_selectedAssignment is Quiz mcQuiz && mcQuiz.IsMultipleChoice && mcQuiz.CorrectChoiceIndex.HasValue)
+                    correctAnswerHint = $"Correct answer: {mcQuiz.Choices[mcQuiz.CorrectChoiceIndex.Value]}";
+
                 // Show comment count in the button label — ISSUE-55
                 string commentsLabel = sub.Comments.Count > 0 ? $"Comments ({sub.Comments.Count})" : "Comments";
                 return new
@@ -69,7 +74,9 @@ public partial class GradeSubmissionsPage : ContentPage
                     GradeColor = gradeColor,
                     AttachedFiles = files,
                     HasFiles = sub.AttachedFilePaths.Count > 0,
-                    CommentsLabel = commentsLabel
+                    CommentsLabel = commentsLabel,
+                    CorrectAnswerHint = correctAnswerHint,
+                    HasCorrectAnswerHint = !string.IsNullOrEmpty(correctAnswerHint)
                 };
             })
             .ToList();

@@ -1,5 +1,6 @@
 using LMS.Core;
 using LMS.Core.Models;
+using MAUI.LMS.Services;
 
 namespace MAUI.LMS.Pages.Teacher;
 
@@ -59,16 +60,67 @@ public partial class ManageAssignmentsPage : ContentPage
         string dateStr = await DisplayPromptAsync($"Add {label}", "Due date (MM/DD/YYYY):", initialValue: DateTime.Now.AddDays(7).ToString("MM/dd/yyyy")) ?? "";
         if (!DateTime.TryParse(dateStr, out DateTime due)) due = DateTime.Now.AddDays(7);
 
+        Assignment newAssignment;
         if (isQuiz)
         {
             string question = await DisplayPromptAsync("Add Quiz", "Quiz question:") ?? "";
-            _course.Assignments.Add(new Quiz(name, desc, pts, due, question));
+            var quiz = new Quiz(name, desc, pts, due, question);
+
+            // Ask if it should be multiple choice — ISSUE-60
+            bool isMC = await DisplayAlert("Multiple Choice?",
+                "Should students pick from multiple choice answers?",
+                "Yes — Multiple Choice", "No — Free Text");
+
+            if (isMC)
+                await ConfigureMultipleChoice(quiz);
+
+            newAssignment = quiz;
         }
         else
         {
-            _course.Assignments.Add(new Assignment(name, desc, pts, due));
+            newAssignment = new Assignment(name, desc, pts, due);
         }
+
+        _course.Assignments.Add(newAssignment);
         Refresh();
+
+        // Email enrolled students about the new assignment — ISSUE-58
+        int sent = await EmailService.SendNewAssignmentNotificationAsync(newAssignment, _course);
+        if (EmailService.IsConfigured)
+            await DisplayAlert("Emails Sent", $"Notified {sent} student(s) by email.", "OK");
+    }
+
+    // Prompts the teacher to set up multiple choice options on a quiz — ISSUE-60
+    private async Task ConfigureMultipleChoice(Quiz quiz)
+    {
+        var choices = new List<string>();
+
+        await DisplayAlert("Multiple Choice", "You'll be prompted to enter each answer option. Leave blank when you're done adding choices.", "OK");
+
+        while (true)
+        {
+            string choice = await DisplayPromptAsync("Add Choice",
+                $"Choice {choices.Count + 1} (leave blank to finish):") ?? "";
+            if (string.IsNullOrWhiteSpace(choice)) break;
+            choices.Add(choice);
+        }
+
+        if (choices.Count < 2)
+        {
+            await DisplayAlert("Not Enough Choices", "Need at least 2 choices for multiple choice. Saving as free-text instead.", "OK");
+            return;
+        }
+
+        quiz.Choices.AddRange(choices);
+
+        // Pick the correct answer
+        string[] options = choices.Select((c, i) => $"{i + 1}. {c}").ToArray();
+        string? correct = await DisplayActionSheet("Which is the correct answer?", null, null, options);
+        if (correct != null)
+        {
+            int idx = Array.IndexOf(options, correct);
+            if (idx >= 0) quiz.CorrectChoiceIndex = idx;
+        }
     }
 
     private async void OnEditAssignmentClicked(object? sender, EventArgs e)
@@ -91,6 +143,28 @@ public partial class ManageAssignmentsPage : ContentPage
         {
             string q = await DisplayPromptAsync("Edit Quiz", "Question:", initialValue: quiz.Question) ?? quiz.Question;
             if (!string.IsNullOrWhiteSpace(q)) quiz.Question = q;
+
+            // Let teacher update multiple choice options — ISSUE-60
+            if (quiz.IsMultipleChoice)
+            {
+                bool redo = await DisplayAlert("Multiple Choice",
+                    $"This quiz has {quiz.Choices.Count} choices. Do you want to replace them?",
+                    "Yes — Replace Choices", "No — Keep As Is");
+                if (redo)
+                {
+                    quiz.Choices.Clear();
+                    quiz.CorrectChoiceIndex = null;
+                    await ConfigureMultipleChoice(quiz);
+                }
+            }
+            else
+            {
+                bool makeMC = await DisplayAlert("Multiple Choice",
+                    "This quiz is currently free-text. Make it multiple choice?",
+                    "Yes — Add Choices", "No — Keep As Is");
+                if (makeMC)
+                    await ConfigureMultipleChoice(quiz);
+            }
         }
 
         Refresh();
@@ -117,7 +191,9 @@ public partial class ManageAssignmentsPage : ContentPage
     private class AssignmentItem(Assignment a)
     {
         public int AssignmentId { get; } = a.Id;
-        public string DisplayName { get; } = a is Quiz ? $"[Quiz] {a.Name}" : a.Name;
+        public string DisplayName { get; } = a is Quiz q && q.IsMultipleChoice
+            ? $"[MC Quiz] {a.Name}"
+            : a is Quiz ? $"[Quiz] {a.Name}" : a.Name;
         public string Info { get; } = $"Due: {a.DueDate:MM/dd/yyyy}  ·  {a.AvailablePoints} pts  ·  {a.Submissions.Count} submission(s)";
     }
 }

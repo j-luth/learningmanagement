@@ -40,14 +40,24 @@ public partial class ViewGradesPage : ContentPage
         string letter = _course.GetLetterGrade(_student.Id);
         OverallLetterLabel.Text = letter;
         OverallPercentLabel.Text = $"{pct:F1}% overall";
-        OverallLetterLabel.TextColor = letter switch
+        // Use custom grade color if teacher set one — ISSUE-59
+        var range = _course.GradeRanges.Find(r => r.Letter == letter);
+        if (!string.IsNullOrEmpty(range?.HexColor))
         {
-            "A" => Colors.Green,
-            "B" => Colors.Blue,
-            "C" => Colors.DarkGoldenrod,
-            "D" => Colors.OrangeRed,
-            _ => Colors.Red
-        };
+            try { OverallLetterLabel.TextColor = Color.FromArgb(range.HexColor); }
+            catch { OverallLetterLabel.TextColor = Colors.Gray; }
+        }
+        else
+        {
+            OverallLetterLabel.TextColor = letter switch
+            {
+                "A" => Colors.Green,
+                "B" => Colors.Blue,
+                "C" => Colors.DarkGoldenrod,
+                "D" => Colors.OrangeRed,
+                _ => Colors.Red
+            };
+        }
 
         GradesCollection.ItemsSource = _course.Assignments.Select(a =>
         {

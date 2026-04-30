@@ -35,12 +35,32 @@ public partial class StudentCourseDetailPage : ContentPage
         CourseInfoLabel.Text = $"{_course.Semester}  ·  Section {_course.Section}  ·  Instructor: {_course.Instructor.Name}";
         CourseDescLabel.Text = _course.Description;
 
-        // Letter grade display — ISSUE-38
+        // Letter grade display — ISSUE-38, custom color — ISSUE-59
         string letter = _course.GetLetterGrade(_student.Id);
         double pct = _course.CalculateCourseGrade(_student.Id);
         LetterGradeLabel.Text = letter;
         PercentLabel.Text = $"{pct:F1}%";
-        LetterGradeLabel.TextColor = letter switch
+        LetterGradeLabel.TextColor = ResolveGradeColor(_course, letter);
+
+        // Announcements — ISSUE-45
+
+        bool hasAnnouncements = _course.Announcements.Count > 0;
+        AnnouncementsCollection.IsVisible = hasAnnouncements;
+        NoAnnouncementsLabel.IsVisible = !hasAnnouncements;
+        AnnouncementsCollection.ItemsSource = _course.Announcements
+            .OrderByDescending(a => a.PostedDate).ToList();
+    }
+
+    // Returns the custom hex color if the teacher set one, otherwise falls back to defaults — ISSUE-59
+    private static Color ResolveGradeColor(Course course, string letter)
+    {
+        var range = course.GradeRanges.Find(r => r.Letter == letter);
+        if (!string.IsNullOrEmpty(range?.HexColor))
+        {
+            try { return Color.FromArgb(range.HexColor); }
+            catch { }
+        }
+        return letter switch
         {
             "A" => Colors.Green,
             "B" => Colors.Blue,
@@ -48,13 +68,6 @@ public partial class StudentCourseDetailPage : ContentPage
             "D" => Colors.OrangeRed,
             _ => Colors.Red
         };
-
-        // Announcements — ISSUE-45
-        bool hasAnnouncements = _course.Announcements.Count > 0;
-        AnnouncementsCollection.IsVisible = hasAnnouncements;
-        NoAnnouncementsLabel.IsVisible = !hasAnnouncements;
-        AnnouncementsCollection.ItemsSource = _course.Announcements
-            .OrderByDescending(a => a.PostedDate).ToList();
     }
 
     private async void OnViewModulesClicked(object? sender, EventArgs e)

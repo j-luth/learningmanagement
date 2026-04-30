@@ -37,16 +37,19 @@ public partial class ManageStudentsPage : ContentPage
         if (string.IsNullOrWhiteSpace(code)) return;
         string classification = await DisplayPromptAsync("Add Student", "Classification (Freshman/Sophomore/Junior/Senior):", initialValue: "Freshman");
         if (string.IsNullOrWhiteSpace(classification)) return;
+        // email is optional — ISSUE-58
+        string email = await DisplayPromptAsync("Add Student", "Email address (optional):", keyboard: Keyboard.Email) ?? "";
 
         // Try to create via API first, then fall back to local
         var created = await LmsApiService.CreateStudentAsync(name, code, classification);
         if (created != null)
         {
+            created.Email = email;
             AppData.Students.Add(created);
         }
         else
         {
-            AppData.Students.Add(new Student(name, code, classification));
+            AppData.Students.Add(new Student(name, code, classification) { Email = email });
         }
 
         await Refresh();
@@ -66,6 +69,10 @@ public partial class ManageStudentsPage : ContentPage
 
         string classification = await DisplayPromptAsync("Edit Student", "Classification:", initialValue: student.Classification);
         if (!string.IsNullOrWhiteSpace(classification)) student.Classification = classification;
+
+        // email — ISSUE-58
+        string email = await DisplayPromptAsync("Edit Student", "Email address:", initialValue: student.Email, keyboard: Keyboard.Email) ?? student.Email;
+        student.Email = email;
 
         // Push the update to the API
         await LmsApiService.UpdateStudentAsync(id, student.Name, student.Code, student.Classification);

@@ -35,6 +35,11 @@ public class Assignment
 public class Quiz : Assignment
 {
     public string Question { get; set; }
+    // populated when the quiz is multiple choice — ISSUE-60
+    public List<string> Choices { get; set; } = [];
+    public int? CorrectChoiceIndex { get; set; }
+
+    public bool IsMultipleChoice => Choices.Count > 0;
 
     public Quiz(string name, string description, double availablePoints, DateTime dueDate, string question)
         : base(name, description, availablePoints, dueDate)
@@ -43,5 +48,9 @@ public class Quiz : Assignment
     }
 
     public override Assignment DeepCopy() =>
-        new Quiz(Name, Description, AvailablePoints, DueDate, Question);
+        new Quiz(Name, Description, AvailablePoints, DueDate, Question)
+        {
+            Choices = new List<string>(Choices),
+            CorrectChoiceIndex = CorrectChoiceIndex
+        };
 }

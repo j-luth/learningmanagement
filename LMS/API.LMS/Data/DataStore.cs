@@ -101,9 +101,9 @@ public class DataStore
         Instructors.Add(smith);
         Instructors.Add(jones);
 
-        var alice = new Student("Alice Johnson", "ajohnson", "Junior");
-        var bob = new Student("Bob Wilson", "bwilson", "Sophomore");
-        var carol = new Student("Carol Davis", "cdavis", "Senior");
+        var alice = new Student("Alice Johnson", "ajohnson", "Junior") { Email = "ajohnson@university.edu" };
+        var bob = new Student("Bob Wilson", "bwilson", "Sophomore") { Email = "bwilson@university.edu" };
+        var carol = new Student("Carol Davis", "cdavis", "Senior") { Email = "cdavis@university.edu" };
         Students.Add(alice);
         Students.Add(bob);
         Students.Add(carol);

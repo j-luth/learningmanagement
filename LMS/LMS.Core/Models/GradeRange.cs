@@ -4,6 +4,8 @@ public class GradeRange
 {
     public string Letter { get; set; }
     public double MinPercent { get; set; }
+    // optional custom hex color teachers can assign — ISSUE-59
+    public string? HexColor { get; set; }
 
     public GradeRange(string letter, double minPercent)
     {

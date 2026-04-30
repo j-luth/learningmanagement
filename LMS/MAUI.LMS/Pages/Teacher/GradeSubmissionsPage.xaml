@@ -21,6 +21,9 @@
                                     <Label Text="{Binding SubmittedDate}" FontSize="12" TextColor="Gray" />
                                     <Label Text="{Binding Content}" FontSize="12" MaxLines="3" LineBreakMode="TailTruncation" />
                                     <Label Text="{Binding AttachedFiles}" FontSize="11" TextColor="Gray" IsVisible="{Binding HasFiles}" />
+                                    <!-- shows the correct MC answer for teacher reference — ISSUE-60 -->
+                                    <Label Text="{Binding CorrectAnswerHint}" FontSize="11" TextColor="#27AE60"
+                                           IsVisible="{Binding HasCorrectAnswerHint}" FontAttributes="Italic" />
                                 </VerticalStackLayout>
                                 <Label Grid.Column="1" Text="{Binding GradeText}"
                                        FontSize="13" FontAttributes="Bold"
