@@ -37,7 +37,7 @@ public partial class ExportGradebookPage : ContentPage
 
         StatusLabel.Text = $"Gradebook saved to: {path}";
         StatusLabel.IsVisible = true;
-        await DisplayAlert("Export Complete", $"Gradebook saved to:\n{path}", "OK");
+        await DisplayAlertAsync("Export Complete", $"Gradebook saved to:\n{path}", "OK");
     }
 
     // ISSUE-48: one column per assignment, one row per student

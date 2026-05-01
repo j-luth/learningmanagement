@@ -49,7 +49,7 @@ public partial class ManageAnnouncementsPage : ContentPage
     {
         if (sender is not Button btn || _course == null) return;
         int id = (int)btn.CommandParameter;
-        bool confirmed = await DisplayAlert("Delete", "Delete this announcement?", "Delete", "Cancel");
+        bool confirmed = await DisplayAlertAsync("Delete", "Delete this announcement?", "Delete", "Cancel");
         if (!confirmed) return;
         _course.Announcements.RemoveAll(a => a.Id == id);
         Refresh();

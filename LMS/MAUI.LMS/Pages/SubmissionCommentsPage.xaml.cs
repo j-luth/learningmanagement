@@ -121,7 +121,7 @@ public partial class SubmissionCommentsPage : ContentPage
         string body = CommentEditor.Text?.Trim() ?? string.Empty;
         if (string.IsNullOrEmpty(body))
         {
-            await DisplayAlert("Comment", "Please enter a comment before posting.", "OK");
+            await DisplayAlertAsync("Comment", "Please enter a comment before posting.", "OK");
             return;
         }
 

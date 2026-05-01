@@ -50,7 +50,7 @@ public partial class ManageModulesPage : ContentPage
         var module = _course.Modules.Find(m => m.Id == id);
         if (module == null) return;
 
-        bool confirmed = await DisplayAlert("Delete Module", $"Delete '{module.Name}' and all its content?", "Delete", "Cancel");
+        bool confirmed = await DisplayAlertAsync("Delete Module", $"Delete '{module.Name}' and all its content?", "Delete", "Cancel");
         if (!confirmed) return;
 
         _course.Modules.Remove(module);
@@ -70,7 +70,7 @@ public partial class ManageModulesPage : ContentPage
         {
             var contentNames = module.Contents.Select((c, i) => $"{i + 1}. {c.Describe()}").ToArray();
             string[] options = ["Add Page", "Add File", "Add Assignment", .. contentNames.Select(n => $"Edit: {n}"), .. contentNames.Select(n => $"Remove: {n}"), "Done"];
-            string? action = await DisplayActionSheet($"Module: {module.Name}", null, null, options);
+            string? action = await DisplayActionSheetAsync($"Module: {module.Name}", null, null, options);
 
             if (action == null || action == "Done") { keepGoing = false; break; }
 
@@ -88,10 +88,10 @@ public partial class ManageModulesPage : ContentPage
             else if (action == "Add Assignment")
             {
                 if (_course.Assignments.Count == 0)
-                { await DisplayAlert("Add Assignment", "No assignments in this course.", "OK"); continue; }
+                { await DisplayAlertAsync("Add Assignment", "No assignments in this course.", "OK"); continue; }
 
                 string[] assignmentNames = _course.Assignments.Select(a => a.Name).ToArray();
-                string? chosen = await DisplayActionSheet("Select assignment:", "Cancel", null, assignmentNames);
+                string? chosen = await DisplayActionSheetAsync("Select assignment:", "Cancel", null, assignmentNames);
                 if (chosen == null || chosen == "Cancel") continue;
                 var assignment = _course.Assignments.Find(a => a.Name == chosen);
                 if (assignment != null) module.Contents.Add(new ModuleAssignment(assignment));

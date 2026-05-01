@@ -75,7 +75,7 @@ public partial class TeacherCourseDetailPage : ContentPage
     private async void OnDeleteCourseClicked(object? sender, EventArgs e)
     {
         if (_course == null) return;
-        bool confirmed = await DisplayAlert("Delete Course",
+        bool confirmed = await DisplayAlertAsync("Delete Course",
             $"Delete '{_course.Name}'? Students remain in the system.", "Delete", "Cancel");
         if (!confirmed) return;
 

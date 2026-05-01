@@ -102,7 +102,7 @@ public partial class ManageSemestersPage : ContentPage
         var sem = AppData.Semesters.Find(s => s.Id == id);
         if (sem == null) return;
 
-        bool confirmed = await DisplayAlert("Delete Semester", $"Remove '{sem.Name}'?", "Delete", "Cancel");
+        bool confirmed = await DisplayAlertAsync("Delete Semester", $"Remove '{sem.Name}'?", "Delete", "Cancel");
         if (!confirmed) return;
 
         await LmsApiService.DeleteSemesterAsync(id);

@@ -67,7 +67,7 @@ public partial class ManageAssignmentsPage : ContentPage
             var quiz = new Quiz(name, desc, pts, due, question);
 
             // Ask if it should be multiple choice — ISSUE-60
-            bool isMC = await DisplayAlert("Multiple Choice?",
+            bool isMC = await DisplayAlertAsync("Multiple Choice?",
                 "Should students pick from multiple choice answers?",
                 "Yes — Multiple Choice", "No — Free Text");
 
@@ -87,7 +87,7 @@ public partial class ManageAssignmentsPage : ContentPage
         // Email enrolled students about the new assignment — ISSUE-58
         int sent = await EmailService.SendNewAssignmentNotificationAsync(newAssignment, _course);
         if (EmailService.IsConfigured)
-            await DisplayAlert("Emails Sent", $"Notified {sent} student(s) by email.", "OK");
+            await DisplayAlertAsync("Emails Sent", $"Notified {sent} student(s) by email.", "OK");
     }
 
     // Prompts the teacher to set up multiple choice options on a quiz — ISSUE-60
@@ -95,7 +95,7 @@ public partial class ManageAssignmentsPage : ContentPage
     {
         var choices = new List<string>();
 
-        await DisplayAlert("Multiple Choice", "You'll be prompted to enter each answer option. Leave blank when you're done adding choices.", "OK");
+        await DisplayAlertAsync("Multiple Choice", "You'll be prompted to enter each answer option. Leave blank when you're done adding choices.", "OK");
 
         while (true)
         {
@@ -107,7 +107,7 @@ public partial class ManageAssignmentsPage : ContentPage
 
         if (choices.Count < 2)
         {
-            await DisplayAlert("Not Enough Choices", "Need at least 2 choices for multiple choice. Saving as free-text instead.", "OK");
+            await DisplayAlertAsync("Not Enough Choices", "Need at least 2 choices for multiple choice. Saving as free-text instead.", "OK");
             return;
         }
 
@@ -115,7 +115,7 @@ public partial class ManageAssignmentsPage : ContentPage
 
         // Pick the correct answer
         string[] options = choices.Select((c, i) => $"{i + 1}. {c}").ToArray();
-        string? correct = await DisplayActionSheet("Which is the correct answer?", null, null, options);
+        string? correct = await DisplayActionSheetAsync("Which is the correct answer?", null, null, options);
         if (correct != null)
         {
             int idx = Array.IndexOf(options, correct);
@@ -147,7 +147,7 @@ public partial class ManageAssignmentsPage : ContentPage
             // Let teacher update multiple choice options — ISSUE-60
             if (quiz.IsMultipleChoice)
             {
-                bool redo = await DisplayAlert("Multiple Choice",
+                bool redo = await DisplayAlertAsync("Multiple Choice",
                     $"This quiz has {quiz.Choices.Count} choices. Do you want to replace them?",
                     "Yes — Replace Choices", "No — Keep As Is");
                 if (redo)
@@ -159,7 +159,7 @@ public partial class ManageAssignmentsPage : ContentPage
             }
             else
             {
-                bool makeMC = await DisplayAlert("Multiple Choice",
+                bool makeMC = await DisplayAlertAsync("Multiple Choice",
                     "This quiz is currently free-text. Make it multiple choice?",
                     "Yes — Add Choices", "No — Keep As Is");
                 if (makeMC)
@@ -177,7 +177,7 @@ public partial class ManageAssignmentsPage : ContentPage
         var a = _course.Assignments.Find(x => x.Id == id);
         if (a == null) return;
 
-        bool confirmed = await DisplayAlert("Delete Assignment",
+        bool confirmed = await DisplayAlertAsync("Delete Assignment",
             $"Delete '{a.Name}' and all its submissions?", "Delete", "Cancel");
         if (!confirmed) return;
 

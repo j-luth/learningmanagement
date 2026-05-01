@@ -86,7 +86,7 @@ public partial class ManageStudentsPage : ContentPage
         var student = AppData.Students.Find(s => s.Id == id);
         if (student == null) return;
 
-        bool confirmed = await DisplayAlert("Delete Student",
+        bool confirmed = await DisplayAlertAsync("Delete Student",
             $"Remove {student.Name} from the system? This will unenroll them from all courses and delete all their submissions.",
             "Delete", "Cancel");
         if (!confirmed) return;

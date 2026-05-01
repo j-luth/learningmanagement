@@ -32,7 +32,7 @@ public partial class RosterTransferPage : ContentPage
         await File.WriteAllTextAsync(path, content);
 
         ShowStatus($"Roster exported to: {path}");
-        await DisplayAlert("Export Complete", $"Roster saved to:\n{path}", "OK");
+        await DisplayAlertAsync("Export Complete", $"Roster saved to:\n{path}", "OK");
     }
 
     private async void OnImportClicked(object? sender, EventArgs e)
@@ -89,11 +89,11 @@ public partial class RosterTransferPage : ContentPage
 
             string msg = $"Import complete: {added} student(s) added, {skipped} already enrolled.";
             ShowStatus(msg);
-            await DisplayAlert("Import Complete", msg, "OK");
+            await DisplayAlertAsync("Import Complete", msg, "OK");
         }
         catch (Exception ex)
         {
-            await DisplayAlert("Import Failed", ex.Message, "OK");
+            await DisplayAlertAsync("Import Failed", ex.Message, "OK");
         }
     }
 

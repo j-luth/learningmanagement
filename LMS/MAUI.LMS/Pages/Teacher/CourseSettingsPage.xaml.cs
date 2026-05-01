@@ -109,7 +109,7 @@ public partial class CourseSettingsPage : ContentPage
     {
         if (sender is not Button btn || _course == null) return;
         string letter = (string)btn.CommandParameter;
-        bool confirmed = await DisplayAlert("Delete", $"Remove grade range for '{letter}'?", "Delete", "Cancel");
+        bool confirmed = await DisplayAlertAsync("Delete", $"Remove grade range for '{letter}'?", "Delete", "Cancel");
         if (!confirmed) return;
         _course.GradeRanges.RemoveAll(r => r.Letter == letter);
         Refresh();

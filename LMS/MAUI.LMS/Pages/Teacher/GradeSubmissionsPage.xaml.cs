@@ -89,7 +89,7 @@ public partial class GradeSubmissionsPage : ContentPage
         var submission = _selectedAssignment.Submissions.Find(s => s.Id == subId);
         if (submission == null) return;
 
-        string mode = await DisplayActionSheet("Grade by:", "Cancel", null, "Points", "Percentage");
+        string mode = await DisplayActionSheetAsync("Grade by:", "Cancel", null, "Points", "Percentage");
         if (mode == null || mode == "Cancel") return;
 
         double pts;

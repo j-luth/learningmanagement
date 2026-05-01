@@ -61,12 +61,12 @@ public partial class ManageRosterPage : ContentPage
 
         if (available.Count == 0)
         {
-            await DisplayAlert("Enroll", "All students are already enrolled, or no students exist in the system.", "OK");
+            await DisplayAlertAsync("Enroll", "All students are already enrolled, or no students exist in the system.", "OK");
             return;
         }
 
         string[] names = available.Select(s => $"{s.Name} ({s.Code})").ToArray();
-        string? choice = await DisplayActionSheet("Select student to enroll:", "Cancel", null, names);
+        string? choice = await DisplayActionSheetAsync("Select student to enroll:", "Cancel", null, names);
         if (choice == null || choice == "Cancel") return;
 
         int idx = Array.IndexOf(names, choice);
@@ -81,7 +81,7 @@ public partial class ManageRosterPage : ContentPage
         var student = _course.Roster.Find(s => s.Id == id);
         if (student == null) return;
 
-        bool confirmed = await DisplayAlert("Remove Student", $"Remove {student.Name} from this course?", "Remove", "Cancel");
+        bool confirmed = await DisplayAlertAsync("Remove Student", $"Remove {student.Name} from this course?", "Remove", "Cancel");
         if (!confirmed) return;
 
         _course.Roster.RemoveAll(s => s.Id == id);

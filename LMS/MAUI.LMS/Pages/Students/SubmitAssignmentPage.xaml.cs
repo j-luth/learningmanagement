@@ -158,8 +158,9 @@ public partial class SubmitAssignmentPage : ContentPage
 
             foreach (var file in result)
             {
-                if (!_attachedFiles.Contains(file.FullPath))
-                    _attachedFiles.Add(file.FullPath);
+                string path = file?.FullPath ?? file?.FileName ?? "";
+                if (!string.IsNullOrEmpty(path) && !_attachedFiles.Contains(path))
+                    _attachedFiles.Add(path);
             }
 
             AttachedFilesCollection.ItemsSource = null;
@@ -167,7 +168,7 @@ public partial class SubmitAssignmentPage : ContentPage
         }
         catch (Exception ex)
         {
-            await DisplayAlert("Error", $"Could not pick file: {ex.Message}", "OK");
+            await DisplayAlertAsync("Error", $"Could not pick file: {ex.Message}", "OK");
         }
     }
 
@@ -182,7 +183,7 @@ public partial class SubmitAssignmentPage : ContentPage
         {
             if (_selectedChoiceIndex < 0)
             {
-                await DisplayAlert("Validation", "Please select an answer before submitting.", "OK");
+                await DisplayAlertAsync("Validation", "Please select an answer before submitting.", "OK");
                 return;
             }
             // store the choice text as the submission content so it's readable
@@ -193,7 +194,7 @@ public partial class SubmitAssignmentPage : ContentPage
             content = ResponseEditor.Text?.Trim() ?? string.Empty;
             if (string.IsNullOrEmpty(content) && _attachedFiles.Count == 0)
             {
-                await DisplayAlert("Validation", "Please enter a response or attach at least one file.", "OK");
+                await DisplayAlertAsync("Validation", "Please enter a response or attach at least one file.", "OK");
                 return;
             }
         }
@@ -217,7 +218,7 @@ public partial class SubmitAssignmentPage : ContentPage
             _selectedAssignment.Submissions.Add(submission);
         }
 
-        await DisplayAlert("Success", "Your submission has been saved.", "OK");
+        await DisplayAlertAsync("Success", "Your submission has been saved.", "OK");
         await Shell.Current.GoToAsync("..");
     }
 

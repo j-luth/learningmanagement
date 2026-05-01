@@ -56,6 +56,6 @@ public partial class CopyAssignmentsPage : ContentPage
         // Deep copy without submissions — ISSUE-43
         var copy = assignment.DeepCopy();
         _course.Assignments.Add(copy);
-        await DisplayAlert("Copied", $"'{assignment.Name}' has been copied into this course.", "OK");
+        await DisplayAlertAsync("Copied", $"'{assignment.Name}' has been copied into this course.", "OK");
     }
 }
