@@ -12,7 +12,7 @@ public static class LmsApiService
 {
     private static readonly HttpClient _http = new()
     {
-        BaseAddress = new Uri("http://localhost:5050"),
+        BaseAddress = new Uri("http://10.0.2.2:5050"),
         Timeout = TimeSpan.FromSeconds(5)
     };
 
